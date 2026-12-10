@@ -1,10 +1,60 @@
 <p align="left"><img src="frontend/public/brand/horizontal.svg" width="230" alt="FlowRisk"></p>
 
-# Gestión preventiva de riesgos y dependencias
+# FlowRisk
 
-FlowRisk conecta riesgos, controles y dependencias tecnológicas para identificar prioridades, justificar evaluaciones y estudiar posibles impactos en cadena. Aplicación local independiente, con datos sintéticos, persistencia PostgreSQL y sesiones de servidor. Sin publicación ni licencia asignada.
+**Gestión preventiva de riesgos y dependencias para PMO IT.**
+
+[![Verificación FlowRisk](https://github.com/jennyfervillizhanay/flowrisk/actions/workflows/ci.yml/badge.svg)](https://github.com/jennyfervillizhanay/flowrisk/actions/workflows/ci.yml)
+
+`TypeScript` · `React` · `NestJS` · `PostgreSQL` · `Prisma` · `Docker`
+
+FlowRisk conecta riesgos, controles y dependencias tecnológicas para identificar prioridades, justificar evaluaciones y estudiar posibles impactos en cadena. Aplicación local independiente, con datos sintéticos, persistencia PostgreSQL y sesiones de servidor. Repositorio público con ejecución local y datos de demostración. Sin licencia asignada.
 
 ![Vista general en tema oscuro](docs/captures/vista-general-oscura.png)
+
+
+## Demostración visual
+
+| Indicador | Cobertura |
+|---|---:|
+| Módulos funcionales | 18 |
+| Proyectos de demostración | 12 |
+| Riesgos registrados | 60 |
+| Evaluaciones de riesgo | 480 |
+| Pruebas automatizadas superadas | 109 |
+| Capturas de la aplicación | 41 |
+
+### Interfaz en tema claro
+
+![Vista general](docs/captures/vista-general-clara.png)
+
+### Registro y evaluación de riesgos
+
+| Registro | Matriz de exposición |
+|---|---|
+| ![Registro](docs/captures/registro-riesgos.png) | ![Matriz](docs/captures/matriz.png) |
+
+### Análisis de dependencias y escenarios
+
+| Dependencias | Escenarios |
+|---|---|
+| ![Dependencias](docs/captures/dependencias.png) | ![Escenarios](docs/captures/escenarios.png) |
+
+### Seguimiento y reporting
+
+| Planes de respuesta | Informes |
+|---|---|
+| ![Planes](docs/captures/planes-respuesta-claro.png) | ![Informes](docs/captures/informes-claro.png) |
+
+[Consultar la galería completa de 41 capturas](docs/captures)
+
+## Informes de demostración
+
+| Recurso | Formato |
+|---|---|
+| [Informe de riesgos y exposición](examples/FlowRisk-riesgos.pdf) | PDF |
+| [Registro e indicadores](examples/FlowRisk-riesgos.xlsx) | Excel |
+| [Plantilla de importación](examples/importacion-riesgos.csv) | CSV |
 
 ## Ejecutar en local
 
@@ -93,7 +143,7 @@ npm audit
 
 `verify` compila, ejecuta lint y pruebas unitarias, crea una base PostgreSQL temporal `flowrisk_test_<timestamp>`, aplica las migraciones, carga su semilla y ejecuta integración y E2E en los puertos 8103/5203. Finalmente elimina exclusivamente esa base temporal. No usa ni borra registros de la demostración. Necesita Docker con el servicio `db` arrancado y Chromium de Playwright instalado: `npx playwright install chromium`.
 
-El workflow de GitHub Actions está preparado en `.github/workflows/ci.yml`. Su presencia no implica que se haya ejecutado remotamente; no se ha publicado el repositorio.
+La integración continua mediante GitHub Actions verifica la compilación, las pruebas automatizadas, TypeScript y la auditoría de dependencias.
 
 Capturas reales en [docs/captures](docs/captures). Los ejemplos en [examples](examples) se generan desde la API mediante `node scripts/capture.cjs`. La revisión visual y las comprobaciones automatizadas no equivalen a una certificación completa de accesibilidad o seguridad.
 
@@ -107,4 +157,4 @@ Las preferencias regionales se fijan en es-ES, EUR y Europe/Madrid. La administr
 
 ## Estado de la revisión local
 
-La batería local incluye 36 pruebas de backend, 3 de frontend, 24 de API/integración y 9 E2E. Revisa las salidas actuales al repetirla. Comprueba las 25 combinaciones de exposición, cero denominadores, ciclos, propagación, permisos, aislamiento, edición concurrente, importaciones, exportaciones, avatares, persistencia de ajustes y columnas. El recorrido visual automatizado cubre 18 rutas en ambos temas; la comprobación responsive cubre seis anchuras en cinco rutas representativas. La inspección manual de ampliación al 200 % y lectores de pantalla sigue pendiente.
+La batería local incluye 73 pruebas de backend, 3 de frontend, 24 de API/integración y 9 E2E. Revisa las salidas actuales al repetirla. Comprueba las 25 combinaciones de exposición, cero denominadores, ciclos, propagación, permisos, aislamiento, edición concurrente, importaciones, exportaciones, avatares, persistencia de ajustes y columnas. El recorrido visual automatizado cubre 18 rutas en ambos temas; la comprobación responsive cubre seis anchuras en cinco rutas representativas. La inspección manual de ampliación al 200 % y lectores de pantalla sigue pendiente.
