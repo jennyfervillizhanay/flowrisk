@@ -1,0 +1,265 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+}
+model Organization {
+  id String @id @default(cuid())
+  name String
+  workspaces Workspace[]
+}
+model Workspace {
+  id String @id @default(cuid())
+  name String
+  organizationId String
+  organization Organization @relation(fields:[organizationId],references:[id])
+  config Json @default("{}")
+  users User[]
+  projects Project[]
+  assets Asset[]
+  risks Risk[]
+  controls Control[]
+  edges Dependency[]
+  actions ResponseAction[]
+  issues Issue[]
+  scenarios Scenario[]
+  decisions Decision[]
+  audits AuditEvent[]
+  reports Report[]
+}
+model User {
+  id String @id @default(cuid())
+  workspaceId String
+  workspace Workspace @relation(fields:[workspaceId],references:[id])
+  email String @unique
+  name String
+  role String @default("VIEWER")
+  title String @default("")
+  department String @default("")
+  avatar String?
+  passwordHash String
+  active Boolean @default(true)
+  preferences Json @default("{}")
+  sessions Session[]
+  createdAt DateTime @default(now())
+  @@index([workspaceId])
+}
+model Session {
+  id String @id
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  csrf String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  @@index([userId])
+}
+model Project {
+  id String @id @default(cuid())
+  workspaceId String
+  workspace Workspace @relation(fields:[workspaceId],references:[id])
+  name String
+  owner String
+  assets Asset[]
+  risks Risk[]
+  @@unique([workspaceId,name])
+}
+model Asset {
+  id String @id @default(cuid())
+  workspaceId String
+  workspace Workspace @relation(fields:[workspaceId],references:[id])
+  code String
+  name String
+  type String
+  description String
+  owner String
+  criticality Int
+  status String @default("Operativo")
+  projectId String
+  project Project @relation(fields:[projectId],references:[id])
+  x Float @default(0)
+  y Float @default(0)
+  risks Risk[]
+  outgoing Dependency[] @relation("source")
+  incoming Dependency[] @relation("target")
+  scenarios Scenario[]
+  @@unique([workspaceId,code])
+}
+model Dependency {
+  id String @id @default(cuid())
+  workspaceId String
+  workspace Workspace @relation(fields:[workspaceId],references:[id])
+  sourceId String
+  source Asset @relation("source",fields:[sourceId],references:[id])
+  targetId String
+  target Asset @relation("target",fields:[targetId],references:[id])
+  type String
+  description String
+  criticality Int
+  owner String
+  status String @default("Activa")
+  @@unique([workspaceId,sourceId,targetId,type])
+}
+model Risk {
+  id String @id @default(cuid())
+  workspaceId String
+  workspace Workspace @relation(fields:[workspaceId],references:[id])
+  code String
+  title String
+  cause String
+  event String
+  consequence String
+  category String
+  owner String
+  projectId String
+  project Project @relation(fields:[projectId],references:[id])
+  assetId String?
+  asset Asset? @relation(fields:[assetId],references:[id])
+  status String @default("Identificado")
+  strategy String @default("Mitigar")
+  reviewAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version Int @default(1)
+  assessments RiskAssessment[]
+  controls ControlRisk[]
+  actions ResponseAction[]
+  issues Issue[]
+  decisions Decision[]
+  @@unique([workspaceId,code])
+  @@index([workspaceId,status])
+}
+model RiskAssessment {
+  id String @id @default(cuid())
+  riskId String
+  risk Risk @relation(fields:[riskId],references:[id])
+  kind String
+  probability Int
+  impact Int
+  justification String
+  evidence String
+  controls String[]
+  evaluator String
+  createdAt DateTime @default(now())
+  @@index([riskId,kind,createdAt])
+}
+model Control {
+  id String @id @default(cuid())
+  workspaceId String
+  workspace Workspace @relation(fields:[workspaceId],references:[id])
+  code String
+  name String
+  objective String
+  type String
+  owner String
+  procedure String
+  frequency String
+  status String @default("Implementado")
+  reviewAt DateTime
+  risks ControlRisk[]
+  assessments ControlAssessment[]
+  @@unique([workspaceId,code])
+}
+model ControlRisk {
+  controlId String
+  control Control @relation(fields:[controlId],references:[id])
+  riskId String
+  risk Risk @relation(fields:[riskId],references:[id])
+  @@id([controlId,riskId])
+}
+model ControlAssessment {
+  id String @id @default(cuid())
+  controlId String
+  control Control @relation(fields:[controlId],references:[id])
+  result String
+  design String
+  criterion String
+  evidence String
+  observations String
+  evaluator String
+  createdAt DateTime @default(now())
+}
+model ResponseAction {
+  id String @id @default(cuid())
+  workspaceId String
+  workspace Workspace @relation(fields:[workspaceId],references:[id])
+  riskId String
+  risk Risk @relation(fields:[riskId],references:[id])
+  title String
+  owner String
+  strategy String
+  expectedResult String
+  dueAt DateTime
+  cost Decimal? @db.Decimal(14,2)
+  status String @default("Pendiente")
+  evidence String @default("")
+  approvedBy String?
+  createdAt DateTime @default(now())
+}
+model Issue {
+  id String @id @default(cuid())
+  workspaceId String
+  workspace Workspace @relation(fields:[workspaceId],references:[id])
+  riskId String
+  risk Risk @relation(fields:[riskId],references:[id])
+  title String
+  description String
+  confirmedImpact String
+  severity String
+  owner String
+  status String @default("Abierta")
+  dueAt DateTime
+  resolution String @default("")
+  closedAt DateTime?
+  createdAt DateTime @default(now())
+}
+model Scenario {
+  id String @id @default(cuid())
+  workspaceId String
+  workspace Workspace @relation(fields:[workspaceId],references:[id])
+  name String
+  hypothesis String
+  assetId String
+  asset Asset @relation(fields:[assetId],references:[id])
+  probability Int
+  impact Int
+  result Json
+  creator String
+  createdAt DateTime @default(now())
+}
+model Decision {
+  id String @id @default(cuid())
+  workspaceId String
+  workspace Workspace @relation(fields:[workspaceId],references:[id])
+  riskId String
+  risk Risk @relation(fields:[riskId],references:[id])
+  type String
+  justification String
+  participants String
+  actor String
+  nextReview DateTime
+  createdAt DateTime @default(now())
+}
+model AuditEvent {
+  id String @id @default(cuid())
+  workspaceId String
+  workspace Workspace @relation(fields:[workspaceId],references:[id])
+  actor String
+  action String
+  entity String
+  entityId String
+  before Json?
+  after Json?
+  createdAt DateTime @default(now())
+  @@index([workspaceId,createdAt])
+}
+model Report {
+  id String @id @default(cuid())
+  workspaceId String
+  workspace Workspace @relation(fields:[workspaceId],references:[id])
+  name String
+  format String
+  filters Json
+  creator String
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* ==================================================
+   SISTEMA DE DISEÑO — FLOWRISK
+   ================================================== */
+
+:root {
+  font-family: "Geist Sans", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+
+  /* Identidad corporativa permanente */
+  --brand-lime: #b8f23c;
+  --brand-orange: #ff8a1f;
+  --brand-violet: #8b7bd8;
+  --brand-mineral: #5b6573;
+
+  /* Ilustración de escenarios */
+  --scenario-layer-top: #5b6573;
+  --scenario-layer-middle: #b8f23c;
+  --scenario-layer-bottom: #ff8a1f;
+
+  /* Geometría */
+  --radius: 15px;
+}
+
+/* ==================================================
+   TEMA CLARO
+   ================================================== */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Superficies */
+  --bg: #f5f6f8;
+  --nav: #f0f1f3;
+  --sidebar: #f0f1f3;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --raised: #f7f8fa;
+  --interactive: #e9ebef;
+  --border: #dde1e7;
+  --track: #e5e8ed;
+  --active: #e9ebef;
+  --selected: #e9ebef;
+
+  /* Tipografía */
+  --text: #20242c;
+  --muted: #606774;
+  --text-primary: #20242c;
+  --text-secondary: #606774;
+  --accent-text: #ffffff;
+
+  /* Acentos funcionales */
+  --lime: #476c20;
+  --green: #476c20;
+  --orange: #b85e17;
+  --violet: #675980;
+  --mineral: #5b6573;
+  --red: #c9342b;
+
+  /* Niveles de riesgo */
+  --risk-critical: #ff8a1f;
+  --risk-high: #b8f23c;
+  --risk-moderate: #8b7bd8;
+  --risk-low: #5b6573;
+
+  /* Etiquetas de severidad */
+  --risk-critical-bg: #fff0e1;
+  --risk-critical-text: #9e4e10;
+
+  --risk-high-bg: #edf5df;
+  --risk-high-text: #476c20;
+
+  --risk-moderate-bg: #eeeaf8;
+  --risk-moderate-text: #675980;
+
+  --risk-low-bg: #eceff3;
+  --risk-low-text: #5b6573;
+
+  /* Tooltips */
+  --tooltip-background: #ffffff;
+  --tooltip-border: #dde1e7;
+  --tooltip-label: #606774;
+  --tooltip-value: #20242c;
+
+  /* Análisis de escenarios */
+  --scenario-surface-start: #f7f8fa;
+  --scenario-surface-end: #f0f1f3;
+  --ambient-lime: rgba(184, 242, 60, 0.035);
+
+  /* Indicadores principales */
+  --kpi-active-bg: #eeeaf8;
+  --kpi-active-icon: #675980;
+
+  --kpi-critical-bg: #fff0e1;
+  --kpi-critical-icon: #b85e17;
+
+  --kpi-controls-bg: #edf5df;
+  --kpi-controls-icon: #476c20;
+
+  --kpi-assets-bg: #eceff3;
+  --kpi-assets-icon: #5b6573;
+
+  /* Iconos secundarios */
+  --round-lime-bg: #edf5df;
+  --round-lime-icon: #476c20;
+
+  --round-violet-bg: #eeeaf8;
+  --round-violet-icon: #675980;
+
+  --round-mineral-bg: #eceff3;
+  --round-mineral-icon: #5b6573;
+
+  --round-orange-bg: #fff0e1;
+  --round-orange-icon: #b85e17;
+
+  /* Sombras */
+  --shadow: 0 8px 20px rgba(32, 36, 44, 0.035);
+}
+
+/* ==================================================
+   TEMA OSCURO
+   ================================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --bg: #06080b;
+  --nav: #090c10;
+  --sidebar: #090c10;
+  --surface: #0e1217;
+  --card: #0e1217;
+  --raised: #161d26;
+  --interactive: #161d26;
+  --border: #1b222b;
+  --track: #1a212a;
+  --active: #161d26;
+  --selected: #161d26;
+
+  /* Tipografía */
+  --text: #eef3f7;
+  --muted: #8793a1;
+  --text-primary: #eef3f7;
+  --text-secondary: #8793a1;
+  --accent-text: #06080b;
+
+  /* Acentos funcionales */
+  --lime: #b8f23c;
+  --green: #b8f23c;
+  --orange: #ff8a1f;
+  --violet: #8b7bd8;
+  --mineral: #5b6573;
+  --red: #ff4d3d;
+
+  /* Niveles de riesgo */
+  --risk-critical: #ff8a1f;
+  --risk-high: #b8f23c;
+  --risk-moderate: #8b7bd8;
+  --risk-low: #5b6573;
+
+  /* Etiquetas de severidad */
+  --risk-critical-bg: rgba(255, 138, 31, 0.16);
+  --risk-critical-text: #ff9d3f;
+
+  --risk-high-bg: rgba(184, 242, 60, 0.16);
+  --risk-high-text: #b8f23c;
+
+  --risk-moderate-bg: rgba(139, 123, 216, 0.20);
+  --risk-moderate-text: #b2a4f0;
+
+  --risk-low-bg: rgba(91, 101, 115, 0.16);
+  --risk-low-text: #8793a1;
+
+  /* Tooltips */
+  --tooltip-background: #161d26;
+  --tooltip-border: #2a3441;
+  --tooltip-label: #8793a1;
+  --tooltip-value: #ffffff;
+
+  /* Análisis de escenarios */
+  --scenario-surface-start: #141b24;
+  --scenario-surface-end: #0c1015;
+  --ambient-lime: rgba(184, 242, 60, 0.07);
+
+  /* Indicadores principales */
+  --kpi-active-bg: #1a212a;
+  --kpi-active-icon: #b8f23c;
+
+  --kpi-critical-bg: #1a212a;
+  --kpi-critical-icon: #ff8a1f;
+
+  --kpi-controls-bg: #1a212a;
+  --kpi-controls-icon: #b8f23c;
+
+  --kpi-assets-bg: #1a212a;
+  --kpi-assets-icon: #5b6573;
+
+  /* Iconos secundarios */
+  --round-lime-bg: rgba(184, 242, 60, 0.08);
+  --round-lime-icon: #b8f23c;
+
+  --round-violet-bg: rgba(139, 123, 216, 0.08);
+  --round-violet-icon: #8b7bd8;
+
+  --round-mineral-bg: rgba(91, 101, 115, 0.08);
+  --round-mineral-icon: #5b6573;
+
+  --round-orange-bg: rgba(255, 138, 31, 0.08);
+  --round-orange-icon: #ff8a1f;
+
+  /* Sombras */
+  --shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}

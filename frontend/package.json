@@ -1,0 +1,33 @@
+{
+  "name": "@flowrisk/frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run src"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.6",
+    "@tanstack/react-query": "^5.90.10",
+    "@tanstack/react-table": "^8.21.3",
+    "@xyflow/react": "^12.9.3",
+    "recharts": "^3.5.1",
+    "lucide-react": "^0.555.0",
+    "zod": "^4.1.13",
+    "@fontsource/geist-sans": "^5.2.5",
+    "@fontsource/geist-mono": "^5.2.6"
+  },
+  "devDependencies": {
+    "vite": "^7.2.4",
+    "@vitejs/plugin-react": "^5.1.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "vitest": "^4.0.14",
+    "tailwindcss": "^4.1.17",
+    "@tailwindcss/vite": "^4.1.17"
+  }
+}

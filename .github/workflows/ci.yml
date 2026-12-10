@@ -1,0 +1,27 @@
+name: Verificación FlowRisk
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: python3 scripts/init.py
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npx playwright install --with-deps chromium
+      - run: docker compose up -d --wait db
+      - run: npm run verify
+      - run: npm run typecheck
+      - run: npm audit --audit-level=moderate
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright
+          path: playwright-report
+      - if: always()
+        run: docker compose stop
